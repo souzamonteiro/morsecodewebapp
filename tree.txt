@@ -1,0 +1,119 @@
+.
+├── LICENSE
+├── README-pt_BR.md
+├── README.md
+├── create_certs.sh
+├── data
+│   └── phrases_for_the_morse_code_test.txt
+├── docs
+│   ├── Eletronica-e-Eletricidade.pdf
+│   ├── Instrucoes-para-as-provas-de-Telegrafia.pdf
+│   ├── Legislacao-de-Telecomunicacoes.pdf
+│   ├── Manual Candidato Radioamador PROVA ONLINE.odt
+│   ├── Procedimentos_COER.pdf
+│   └── Tecnica-e-Etica-Operacional.pdf
+├── generate-certs.sh
+├── generate-icons.sh
+├── icons
+│   ├── apple-touch-icon.png
+│   ├── favicon-16.png
+│   ├── favicon-32.png
+│   ├── favicon.ico
+│   ├── icon-128x128.png
+│   ├── icon-144x144.png
+│   ├── icon-152x152.png
+│   ├── icon-16x16.png
+│   ├── icon-180x180.png
+│   ├── icon-192x192.png
+│   ├── icon-32x32.png
+│   ├── icon-384x384.png
+│   ├── icon-512x512.png
+│   ├── icon-72x72.png
+│   ├── icon-96x96.png
+│   └── icon.svg
+├── install_mkcert.sh
+├── package-lock.json
+├── package.json
+├── prototypes
+│   ├── MorseCodeLearningApp.html
+│   ├── MorseCodeLearningAppwithAudio.html
+│   ├── MorseCodeLearningAppwithCWKeySupport.html
+│   ├── MorseCodeLearningAppwithDatabase.html
+│   ├── MorseCodeLearningAppwithFixedTiming.html
+│   ├── MorseCodeLearningAppwithMouseCWInterface.html
+│   └── MorseCodeLearningAppwithTouchSupport.html
+├── pwa-template
+│   ├── README.md
+│   ├── app.js
+│   ├── assets
+│   │   ├── browserconfig.xml
+│   │   ├── favicon.ico
+│   │   ├── favicon.png
+│   │   ├── icon-list.html
+│   │   ├── icons
+│   │   │   ├── icon-128x128.png
+│   │   │   ├── icon-144x144.png
+│   │   │   ├── icon-152x152.png
+│   │   │   ├── icon-192x192.png
+│   │   │   ├── icon-384x384.png
+│   │   │   ├── icon-512x512.png
+│   │   │   ├── icon-72x72.png
+│   │   │   └── icon-96x96.png
+│   │   └── splash
+│   │       ├── splash-1125x2436.png
+│   │       ├── splash-1242x2208.png
+│   │       ├── splash-1242x2688.png
+│   │       ├── splash-1536x2048.png
+│   │       ├── splash-1668x2224.png
+│   │       ├── splash-1668x2388.png
+│   │       ├── splash-2048x2732.png
+│   │       ├── splash-640x1136.png
+│   │       ├── splash-750x1334.png
+│   │       └── splash-828x1792.png
+│   ├── file_structure.txt
+│   ├── generate-icons.sh
+│   ├── index.html
+│   ├── logo.svg
+│   ├── manifest.json
+│   ├── minimal
+│   │   ├── icons
+│   │   │   ├── icon-128x128.png
+│   │   │   ├── icon-144x144.png
+│   │   │   ├── icon-152x152.png
+│   │   │   ├── icon-192x192.png
+│   │   │   ├── icon-384x384.png
+│   │   │   ├── icon-512x512.png
+│   │   │   ├── icon-72x72.png
+│   │   │   └── icon-96x96.png
+│   │   ├── index.html
+│   │   ├── manifest.json
+│   │   └── sw.js
+│   ├── service-worker.js
+│   └── styles.css
+├── server.js
+├── tree.txt
+└── www
+    ├── i18n.js
+    ├── icons
+    │   ├── apple-touch-icon.png
+    │   ├── favicon-16.png
+    │   ├── favicon-32.png
+    │   ├── favicon.ico
+    │   ├── icon-128x128.png
+    │   ├── icon-144x144.png
+    │   ├── icon-152x152.png
+    │   ├── icon-16x16.png
+    │   ├── icon-180x180.png
+    │   ├── icon-192x192.png
+    │   ├── icon-32x32.png
+    │   ├── icon-384x384.png
+    │   ├── icon-512x512.png
+    │   ├── icon-72x72.png
+    │   ├── icon-96x96.png
+    │   └── icon.svg
+    ├── index.html
+    ├── manifest.json
+    ├── sw.js
+    └── tree.txt
+
+13 directories, 104 files
