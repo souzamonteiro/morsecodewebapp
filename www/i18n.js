@@ -35,6 +35,30 @@ const I18N = {
             'Enter Morse code (use . for dots and - for dashes, separate letters with spaces)': 'Enter Morse code (use . for dots and - for dashes, separate letters with spaces)',
             'Convert to Text': 'Convert to Text',
             'Result will appear here': 'Result will appear here',
+            'Text hidden for listening practice': 'Text hidden for listening practice',
+            'Type what you heard to check decoding': 'Type what you heard to check decoding',
+            'Hide Text': 'Hide Text',
+            'Show Text': 'Show Text',
+            'Clear Text': 'Clear Text',
+            'Check Encoding': 'Check Encoding',
+            'Check Decoding': 'Check Decoding',
+            'Clear Morse': 'Clear Morse',
+            'Click to select or deselect this phrase for practice': 'Click to select or deselect this phrase for practice',
+            'Load this phrase into the text area': 'Load this phrase into the text area',
+            'Play this phrase as Morse code': 'Play this phrase as Morse code',
+            'Delete this phrase': 'Delete this phrase',
+            'Random phrase selected (hidden)': 'Random phrase selected (hidden)',
+            'Please enter or select text to check encoding.': 'Please enter or select text to check encoding.',
+            'Please enter Morse code to verify.': 'Please enter Morse code to verify.',
+            '✓ Correct encoding!': '✓ Correct encoding!',
+            '✗ Incorrect encoding. Expected: {0}': '✗ Incorrect encoding. Expected: {0}',
+            'Please enter or select text first.': 'Please enter or select text first.',
+            'Please type the decoded text you heard.': 'Please type the decoded text you heard.',
+            '✓ Correct decoding!': '✓ Correct decoding!',
+            '✗ Incorrect decoding. Try listening again or show the text.': '✗ Incorrect decoding. Try listening again or show the text.',
+            'Please enter Morse code or select a saved phrase to check decoding.': 'Please enter Morse code or select a saved phrase to check decoding.',
+            'Please enter the decoded text in the text box.': 'Please enter the decoded text in the text box.',
+            '✗ Incorrect decoding. Expected: {0}': '✗ Incorrect decoding. Expected: {0}',
             
             // === PHRASES MANAGEMENT ===
             'Practice Phrases Management': 'Practice Phrases Management',
@@ -233,6 +257,30 @@ const I18N = {
             'Enter Morse code (use . for dots and - for dashes, separate letters with spaces)': 'Digite código Morse (use . para pontos e - para traços, separe letras com espaços)',
             'Convert to Text': 'Converter para Texto',
             'Result will appear here': 'O resultado aparecerá aqui',
+            'Text hidden for listening practice': 'Texto oculto para treino auditivo',
+            'Type what you heard to check decoding': 'Digite o que você ouviu para verificar a decodificação',
+            'Hide Text': 'Ocultar Texto',
+            'Show Text': 'Mostrar Texto',
+            'Clear Text': 'Limpar Texto',
+            'Check Encoding': 'Verificar Codificação',
+            'Check Decoding': 'Verificar Decodificação',
+            'Clear Morse': 'Limpar Morse',
+            'Click to select or deselect this phrase for practice': 'Clique para selecionar ou desmarcar esta frase para treino',
+            'Load this phrase into the text area': 'Carregar esta frase na área de texto',
+            'Play this phrase as Morse code': 'Reproduzir esta frase como código Morse',
+            'Delete this phrase': 'Excluir esta frase',
+            'Random phrase selected (hidden)': 'Frase aleatória selecionada (oculta)',
+            'Please enter or select text to check encoding.': 'Digite ou selecione um texto para verificar a codificação.',
+            'Please enter Morse code to verify.': 'Digite o código Morse para verificar.',
+            '✓ Correct encoding!': '✓ Codificação correta!',
+            '✗ Incorrect encoding. Expected: {0}': '✗ Codificação incorreta. Esperado: {0}',
+            'Please enter or select text first.': 'Digite ou selecione um texto primeiro.',
+            'Please type the decoded text you heard.': 'Digite o texto decodificado que você ouviu.',
+            '✓ Correct decoding!': '✓ Decodificação correta!',
+            '✗ Incorrect decoding. Try listening again or show the text.': '✗ Decodificação incorreta. Tente ouvir novamente ou mostrar o texto.',
+            'Please enter Morse code or select a saved phrase to check decoding.': 'Digite código Morse ou selecione uma frase salva para verificar a decodificação.',
+            'Please enter the decoded text in the text box.': 'Digite o texto decodificado na caixa de texto.',
+            '✗ Incorrect decoding. Expected: {0}': '✗ Decodificação incorreta. Esperado: {0}',
             
             // === PHRASES MANAGEMENT ===
             'Practice Phrases Management': 'Gerenciamento de Frases de Prática',
@@ -430,6 +478,30 @@ const I18N = {
             'Enter Morse code (use . for dots and - for dashes, separate letters with spaces)': 'Introduce código Morse (usa . para puntos y - para rayas, separa letras con espacios)',
             'Convert to Text': 'Convertir a Texto',
             'Result will appear here': 'El resultado aparecerá aquí',
+            'Text hidden for listening practice': 'Texto oculto para práctica auditiva',
+            'Type what you heard to check decoding': 'Escribe lo que escuchaste para verificar la decodificación',
+            'Hide Text': 'Ocultar Texto',
+            'Show Text': 'Mostrar Texto',
+            'Clear Text': 'Limpiar Texto',
+            'Check Encoding': 'Verificar Codificación',
+            'Check Decoding': 'Verificar Decodificación',
+            'Clear Morse': 'Limpiar Morse',
+            'Click to select or deselect this phrase for practice': 'Haz clic para seleccionar o deseleccionar esta frase para practicar',
+            'Load this phrase into the text area': 'Cargar esta frase en el área de texto',
+            'Play this phrase as Morse code': 'Reproducir esta frase como código Morse',
+            'Delete this phrase': 'Eliminar esta frase',
+            'Random phrase selected (hidden)': 'Frase aleatoria seleccionada (oculta)',
+            'Please enter or select text to check encoding.': 'Introduce o selecciona un texto para verificar la codificación.',
+            'Please enter Morse code to verify.': 'Introduce el código Morse para verificar.',
+            '✓ Correct encoding!': '✓ ¡Codificación correcta!',
+            '✗ Incorrect encoding. Expected: {0}': '✗ Codificación incorrecta. Esperado: {0}',
+            'Please enter or select text first.': 'Introduce o selecciona un texto primero.',
+            'Please type the decoded text you heard.': 'Escribe el texto decodificado que escuchaste.',
+            '✓ Correct decoding!': '✓ ¡Decodificación correcta!',
+            '✗ Incorrect decoding. Try listening again or show the text.': '✗ Decodificación incorrecta. Intenta escuchar de nuevo o muestra el texto.',
+            'Please enter Morse code or select a saved phrase to check decoding.': 'Introduce código Morse o selecciona una frase guardada para verificar la decodificación.',
+            'Please enter the decoded text in the text box.': 'Introduce el texto decodificado en el cuadro de texto.',
+            '✗ Incorrect decoding. Expected: {0}': '✗ Decodificación incorrecta. Esperado: {0}',
             
             // === PHRASES MANAGEMENT ===
             'Practice Phrases Management': 'Gestión de Frases de Práctica',
@@ -699,11 +771,11 @@ const I18N = {
         
         const selectorHTML = `
             <div style="text-align: center; margin: 15px 0;">
-                <label for="languageSelect" style="color: white; margin-right: 10px; font-weight: bold;">
+                <label for="languageSelect" style="color: #354100; margin-right: 10px; font-weight: bold;">
                     ${currentLabel}
                 </label>
-                <select id="languageSelect" style="padding: 8px 12px; border-radius: 6px; 
-                    background: rgba(255,255,255,0.1); color: white; border: 1px solid #fdbb2d;
+                <select id="languageSelect" style="padding: 8px 12px; border-radius: 8px; 
+                    background: #ffffff; color: #233001; border: 1px solid #9fb252;
                     font-size: 1rem; cursor: pointer;">
                     ${optionsHTML}
                 </select>

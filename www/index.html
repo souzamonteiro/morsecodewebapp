@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#1a2a6c">
+    <meta name="theme-color" content="#667302">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="mobile-web-app-capable" content="yes">
@@ -12,53 +12,76 @@
     <link rel="manifest" href="manifest.json">
     <link rel="apple-touch-icon" href="icons/icon-152x152.png">
     <style>
+        :root {
+            --primary-color: #667302;
+            --primary-dark: #384001;
+            --success-color: #93A603;
+            --warning-color: #b37a00;
+            --danger-color: #7a1f1f;
+            --bg-color: #f4f5ea;
+            --surface-color: #ffffff;
+            --surface-alt: #f7faeb;
+            --border-color: #dce4b5;
+            --text-color: #222601;
+            --muted-color: #5a5f3a;
+            --border-radius: 10px;
+            --shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+        }
+
         /* Base styling */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         }
         
         body {
-            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
-            color: white;
+            background: linear-gradient(160deg, #f8f9ef 0%, #edf0da 100%);
+            color: var(--text-color);
             min-height: 100vh;
             padding: 20px;
             display: flex;
             flex-direction: column;
             align-items: center;
+            line-height: 1.5;
         }
         
         .container {
             max-width: 800px;
             width: 100%;
-            background-color: rgba(0, 0, 0, 0.7);
-            border-radius: 15px;
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
             padding: 30px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            box-shadow: var(--shadow);
             margin-top: 20px;
         }
         
         h1 {
             text-align: center;
             margin-bottom: 10px;
-            font-size: 2.5rem;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            font-size: 2.3rem;
+            color: var(--primary-dark);
+        }
+
+        h2, h3 {
+            color: var(--primary-dark);
+            margin-bottom: 10px;
         }
         
         .subtitle {
             text-align: center;
-            margin-bottom: 30px;
-            font-size: 1.2rem;
-            opacity: 0.9;
+            margin-bottom: 24px;
+            font-size: 1.1rem;
+            color: var(--muted-color);
         }
         
         /* Tab navigation */
         .tabs {
             display: flex;
             margin-bottom: 20px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            border-bottom: 1px solid var(--border-color);
             flex-wrap: wrap;
         }
         
@@ -66,17 +89,19 @@
             padding: 12px 20px;
             cursor: pointer;
             font-weight: bold;
+            color: var(--muted-color);
             transition: all 0.3s ease;
             border-bottom: 3px solid transparent;
         }
         
         .tab.active {
-            border-bottom: 3px solid #fdbb2d;
-            color: #fdbb2d;
+            border-bottom: 3px solid var(--primary-color);
+            color: var(--primary-dark);
         }
         
         .tab:hover:not(.active) {
-            background-color: rgba(255, 255, 255, 0.1);
+            background-color: var(--surface-alt);
+            color: var(--primary-dark);
         }
         
         /* Tab content */
@@ -98,28 +123,31 @@
         }
         
         .morse-item {
-            background-color: rgba(255, 255, 255, 0.1);
+            background-color: var(--surface-alt);
+            border: 1px solid var(--border-color);
             padding: 10px;
             border-radius: 8px;
             text-align: center;
-            transition: transform 0.2s;
+            transition: transform 0.2s, background-color 0.2s;
             cursor: pointer;
         }
         
         .morse-item:hover {
             transform: scale(1.05);
-            background-color: rgba(255, 255, 255, 0.2);
+            background-color: #eef2d6;
         }
         
         .morse-char {
             font-size: 1.5rem;
             font-weight: bold;
+            color: var(--primary-dark);
         }
         
         .morse-code {
             font-family: monospace;
             margin-top: 5px;
-            color: #fdbb2d;
+            color: var(--primary-color);
+            font-weight: bold;
         }
         
         /* Practice area */
@@ -147,28 +175,36 @@
         
         label {
             font-weight: bold;
+            color: var(--primary-dark);
         }
         
         input, textarea, select, button {
             padding: 12px;
             border-radius: 8px;
-            border: none;
-            background-color: rgba(255, 255, 255, 0.1);
-            color: white;
+            border: 1px solid #c5cf93;
+            background-color: #ffffff;
+            color: var(--text-color);
             font-size: 1rem;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(102, 115, 2, 0.2);
         }
         
         button {
-            background-color: #fdbb2d;
-            color: #1a2a6c;
+            border: none;
+            background-color: var(--primary-color);
+            color: #ffffff;
             font-weight: bold;
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: all 0.2s ease;
         }
         
         button:hover {
-            background-color: #ffcc44;
-            transform: translateY(-2px);
+            background-color: var(--primary-dark);
+            transform: translateY(-1px);
         }
         
         button:active {
@@ -176,10 +212,26 @@
         }
         
         button:disabled {
-            background-color: #666;
-            color: #999;
+            background-color: #c8ccb8;
+            color: #6e725b;
             cursor: not-allowed;
             transform: none;
+        }
+
+        button.btn-danger {
+            background-color: var(--danger-color);
+            color: #ffffff;
+        }
+
+        button.btn-danger:hover {
+            background-color: #5e1616;
+        }
+
+        button.toggle-btn.active {
+            background-color: var(--primary-dark);
+            box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.35);
+            border: 2px solid var(--success-color);
+            transform: translateY(1px);
         }
         
         textarea {
@@ -190,14 +242,17 @@
         .result {
             margin-top: 20px;
             padding: 15px;
-            background-color: rgba(255, 255, 255, 0.1);
+            background-color: var(--surface-alt);
+            border: 1px solid var(--border-color);
             border-radius: 8px;
             min-height: 60px;
+            color: var(--text-color);
         }
         
         /* Flash card */
         .flashcard {
-            background-color: rgba(255, 255, 255, 0.1);
+            background-color: var(--surface-alt);
+            border: 1px solid var(--border-color);
             border-radius: 12px;
             padding: 30px;
             text-align: center;
@@ -212,19 +267,21 @@
         }
         
         .flashcard:hover {
-            background-color: rgba(255, 255, 255, 0.15);
+            background-color: #eef2d6;
         }
         
         .flashcard-char {
             font-size: 4rem;
             font-weight: bold;
             margin-bottom: 20px;
+            color: var(--primary-dark);
         }
         
         .flashcard-code {
             font-family: monospace;
             font-size: 1.5rem;
-            color: #fdbb2d;
+            color: var(--primary-color);
+            font-weight: bold;
         }
         
         .flashcard-controls {
@@ -257,7 +314,7 @@
         
         .progress-bar {
             height: 10px;
-            background-color: rgba(255, 255, 255, 0.2);
+            background-color: #e4e8cf;
             border-radius: 5px;
             overflow: hidden;
             margin-top: 10px;
@@ -265,7 +322,7 @@
         
         .progress {
             height: 100%;
-            background-color: #fdbb2d;
+            background-color: var(--success-color);
             width: 0%;
             transition: width 0.5s ease;
         }
@@ -284,12 +341,12 @@
         .stat-value {
             font-size: 2rem;
             font-weight: bold;
-            color: #fdbb2d;
+            color: var(--primary-color);
         }
         
         .stat-label {
             font-size: 0.9rem;
-            opacity: 0.8;
+            color: var(--muted-color);
         }
         
         /* About the app */
@@ -299,7 +356,8 @@
 
         /* CW Key Section */
         .cw-key-section {
-            background-color: rgba(255, 255, 255, 0.1);
+            background-color: var(--surface-alt);
+            border: 1px solid var(--border-color);
             border-radius: 10px;
             padding: 20px;
             margin-top: 20px;
@@ -316,11 +374,11 @@
             width: 12px;
             height: 12px;
             border-radius: 50%;
-            background-color: #b21f1f;
+            background-color: var(--danger-color);
         }
         
         .status-indicator.connected {
-            background-color: #4CAF50;
+            background-color: var(--success-color);
             animation: pulse 1.5s infinite;
         }
         
@@ -331,14 +389,15 @@
         }
         
         .cw-output {
-            background-color: rgba(0, 0, 0, 0.3);
+            background-color: #ffffff;
             border-radius: 8px;
             padding: 15px;
             min-height: 100px;
             font-family: monospace;
             font-size: 1.2rem;
             margin-top: 15px;
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
         }
         
         .cw-controls {
@@ -361,12 +420,13 @@
         }
         
         .key-test-area {
-            background-color: rgba(0, 0, 0, 0.3);
+            background-color: #ffffff;
             border-radius: 8px;
             padding: 20px;
             text-align: center;
             margin-top: 20px;
-            border: 2px dashed rgba(255, 255, 255, 0.2);
+            border: 2px dashed var(--border-color);
+            color: var(--text-color);
             min-height: 150px;
             display: flex;
             flex-direction: column;
@@ -381,8 +441,8 @@
         }
         
         .key-test-area.active {
-            border-color: #fdbb2d;
-            background-color: rgba(253, 187, 45, 0.2);
+            border-color: var(--primary-color);
+            background-color: #eef2d6;
             transform: scale(0.98);
         }
         
@@ -392,19 +452,20 @@
         
         .touch-instructions {
             font-size: 0.9rem;
-            opacity: 0.8;
+            color: var(--muted-color);
             margin-top: 10px;
         }
         
         .timing-info {
             font-size: 0.8rem;
-            opacity: 0.7;
+            color: var(--muted-color);
             margin-top: 5px;
         }
         
         /* Audio controls */
         .audio-controls {
-            background-color: rgba(255, 255, 255, 0.1);
+            background-color: var(--surface-alt);
+            border: 1px solid var(--border-color);
             border-radius: 10px;
             padding: 15px;
             margin-top: 20px;
@@ -442,7 +503,8 @@
         }
 
         .phrases-management {
-            background-color: rgba(255, 255, 255, 0.1);
+            background-color: var(--surface-alt);
+            border: 1px solid var(--border-color);
             border-radius: 10px;
             padding: 20px;
             margin-top: 20px;
@@ -465,18 +527,79 @@
             overflow-y: auto;
             margin-top: 10px;
             padding: 10px;
-            background-color: rgba(0, 0, 0, 0.3);
-            border-radius: 5px;
+            background-color: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
         }
         
         .phrase-item {
             padding: 8px;
             margin-bottom: 5px;
-            background-color: rgba(255, 255, 255, 0.05);
-            border-radius: 4px;
+            background-color: var(--surface-alt);
+            border-radius: 6px;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .phrase-item:hover {
+            background-color: #eef2d6;
+        }
+
+        .phrase-item.selected {
+            border-color: var(--primary-color);
+            background-color: #e6edc4;
+        }
+
+        .hidden-text-box {
+            min-height: 100px;
+            padding: 12px;
+            border-radius: 8px;
+            background-color: var(--surface-alt);
+            border: 1px dashed var(--primary-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .hidden-text-notice {
+            font-size: 0.95rem;
+            color: var(--primary-dark);
+            font-weight: bold;
+        }
+
+        .hidden-answer-row {
+            display: flex;
+            gap: 8px;
+            align-items: stretch;
+        }
+
+        .hidden-answer-row input {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .hidden-answer-row button {
+            flex: 0 0 auto;
+            white-space: nowrap;
+        }
+
+        .result.success {
+            border-left: 4px solid var(--success-color);
+            background-color: #edf7db;
+            color: #2c4a00;
+            font-weight: bold;
+        }
+
+        .result.error {
+            border-left: 4px solid var(--danger-color);
+            background-color: #fceaea;
+            color: var(--danger-color);
+            font-weight: bold;
         }
         
         .phrase-text {
@@ -566,12 +689,21 @@
                 <div class="input-group">
                     <label for="textInput">Text to convert to Morse:</label>
                     <textarea id="textInput" placeholder="Enter text to convert to Morse code"></textarea>
+                    <div id="hiddenTextBox" class="hidden-text-box hidden">
+                        <span class="hidden-text-notice">Text hidden for listening practice</span>
+                        <div class="hidden-answer-row">
+                            <input type="text" id="decodedAnswerInput" placeholder="Type what you heard to check decoding">
+                            <button id="checkDecodingInline" type="button">Check Decoding</button>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="phrases-convert-controls">
                     <button id="convertToMorse">Convert to Morse</button>
                     <button id="playText">Play as Audio</button>
                     <button id="getRandomPhrase">Random Phrase</button>
+                    <button id="toggleHideText" class="toggle-btn" aria-pressed="false">Hide Text</button>
+                    <button id="clearTextInput" class="btn-danger">Clear Text</button>
                 </div>
 
                 <div class="input-group">
@@ -582,6 +714,9 @@
                 <div class="morse-convert-controls">
                     <button id="convertToText">Convert to Text</button>
                     <button id="playMorse">Play as Audio</button>
+                    <button id="checkEncoding">Check Encoding</button>
+                    <button id="checkDecoding">Check Decoding</button>
+                    <button id="clearMorseInput" class="btn-danger">Clear Morse</button>
                 </div>
                 
                 <div class="result" id="practiceResult">
@@ -599,7 +734,7 @@
                         <button id="addPhrase">Add Phrase</button>
                         <button id="importPhrases">Import Phrases</button>
                         <button id="exportPhrases">Export Phrases</button>
-                        <button id="clearPhrases" style="background-color: #b21f1f;">Clear All</button>
+                        <button id="clearPhrases" class="btn-danger">Clear All</button>
                     </div>
 
                     <div class="input-group">
@@ -727,8 +862,8 @@
                 </div>
                 
                 <div class="input-group" style="margin-top: 15px;">
-                    <label>Current Character: <span id="currentCharDisplay" style="color: #fdbb2d; font-weight: bold;">None</span></label>
-                    <label>Current Word: <span id="currentWordDisplay" style="color: #fdbb2d; font-weight: bold;">None</span></label>
+                    <label>Current Character: <span id="currentCharDisplay" style="color: var(--primary-color); font-weight: bold;">None</span></label>
+                    <label>Current Word: <span id="currentWordDisplay" style="color: var(--primary-color); font-weight: bold;">None</span></label>
                 </div>
             </div>
         </div>
@@ -772,8 +907,8 @@
                 </div>
                 
                 <div class="input-group" style="margin-top: 15px;">
-                    <label>Your Input: <span id="flashcardCurrentCharDisplay" style="color: #fdbb2d; font-weight: bold;">None</span></label>
-                    <label>Target Code: <span id="flashcardTargetCodeDisplay" style="color: #4CAF50; font-weight: bold;">.-</span></label>
+                    <label>Your Input: <span id="flashcardCurrentCharDisplay" style="color: var(--primary-color); font-weight: bold;">None</span></label>
+                    <label>Target Code: <span id="flashcardTargetCodeDisplay" style="color: var(--success-color); font-weight: bold;">.-</span></label>
                 </div>
             </div>
             
@@ -813,7 +948,7 @@
                     <div class="progress" id="overallProgress"></div>
                 </div>
                 
-                <button id="resetProgress" style="margin-top: 20px; background-color: #b21f1f;">Reset Progress</button>
+                <button id="resetProgress" class="btn-danger" style="margin-top: 20px;">Reset Progress</button>
             </div>
         </div>
 
@@ -865,7 +1000,7 @@
 
                 <h3>Project Information</h3>
                 <div style="background-color: rgba(255, 255, 255, 0.1); padding: 15px; border-radius: 8px; margin-top: 10px;">
-                    <p><strong>GitHub Repository:</strong> <a href="https://github.com/souzamonteiro/morsecodewebapp.git" style="color: #fdbb2d;" target="_blank">morsecodewebapp</a></p>
+                    <p><strong>GitHub Repository:</strong> <a href="https://github.com/souzamonteiro/morsecodewebapp.git" style="color: var(--primary-color); font-weight: bold;" target="_blank">morsecodewebapp</a></p>
                     <p><strong>Author:</strong> Roberto Luiz Souza Monteiro</p>
                     <p><strong>License:</strong> Apache License 2.0</p>
                     <p><strong>Version:</strong> 1.0.0</p>
@@ -1021,10 +1156,49 @@
         const tabContentElements = document.querySelectorAll('.tab-content');
         const morseTableElement = document.getElementById('morseTable');
         const textInputElement = document.getElementById('textInput');
+        const hiddenTextBoxElement = document.getElementById('hiddenTextBox');
+        const decodedAnswerInput = document.getElementById('decodedAnswerInput');
+        const toggleHideTextButton = document.getElementById('toggleHideText');
+        const clearTextInputButton = document.getElementById('clearTextInput');
         const morseInputElement = document.getElementById('morseInput');
         const convertToMorseButton = document.getElementById('convertToMorse');
         const convertToTextButton = document.getElementById('convertToText');
+        const checkEncodingButton = document.getElementById('checkEncoding');
+        const checkDecodingButton = document.getElementById('checkDecoding');
+        const checkDecodingInlineButton = document.getElementById('checkDecodingInline');
+        const clearMorseInputButton = document.getElementById('clearMorseInput');
         const practiceResultElement = document.getElementById('practiceResult');
+
+        let selectedPhraseIndex = null;
+        let isTextHidden = localStorage.getItem('morseCodeHideText') === 'true';
+
+        function applyHideTextState(shouldFocus = false) {
+            if (isTextHidden) {
+                textInputElement.classList.add('hidden');
+                hiddenTextBoxElement.classList.remove('hidden');
+                toggleHideTextButton.classList.add('active');
+                toggleHideTextButton.setAttribute('aria-pressed', 'true');
+                if (shouldFocus) decodedAnswerInput.focus();
+            } else {
+                textInputElement.classList.remove('hidden');
+                hiddenTextBoxElement.classList.add('hidden');
+                toggleHideTextButton.classList.remove('active');
+                toggleHideTextButton.setAttribute('aria-pressed', 'false');
+                if (shouldFocus) textInputElement.focus();
+            }
+        }
+
+        function t(key, ...params) {
+            return window.i18n ? window.i18n.t(key, ...params) : key;
+        }
+
+        function setPracticeResult(message, status = 'neutral') {
+            practiceResultElement.classList.remove('success', 'error');
+            if (status === 'success' || status === 'error') {
+                practiceResultElement.classList.add(status);
+            }
+            practiceResultElement.textContent = message;
+        }
         const flashcardElement = document.getElementById('flashcard');
         const flashcardCharElement = document.getElementById('flashcardChar');
         const flashcardCodeElement = document.getElementById('flashcardCode');
@@ -1158,10 +1332,10 @@
                     // Update button states
                     if (cwKeyState.soundEnabled) {
                         enableSoundButton.textContent = 'Disable Sound';
-                        enableSoundButton.style.backgroundColor = '#4CAF50';
+                        enableSoundButton.style.backgroundColor = 'var(--success-color)';
                     } else {
                         enableSoundButton.textContent = 'Enable Sound';
-                        enableSoundButton.style.backgroundColor = '#fdbb2d';
+                        enableSoundButton.style.backgroundColor = 'var(--primary-color)';
                     }
                     
                     // Update timing
@@ -1337,26 +1511,45 @@
         function updatePhrasesDisplay() {
             phrasesListElement.innerHTML = '';
             phraseCountElement.textContent = practicePhrases.phrases.length;
+
+            if (selectedPhraseIndex !== null && selectedPhraseIndex >= practicePhrases.phrases.length) {
+                selectedPhraseIndex = null;
+            }
             
             if (practicePhrases.phrases.length === 0) {
-                phrasesListElement.innerHTML = '<p style="text-align: center; opacity: 0.7;">No phrases saved yet. Add some phrases to practice!</p>';
+                phrasesListElement.innerHTML = `<p style="text-align: center; opacity: 0.7;">${t('No phrases saved yet. Add some phrases to practice!')}</p>`;
                 return;
             }
             
             practicePhrases.phrases.forEach((phrase, index) => {
                 const phraseItem = document.createElement('div');
                 phraseItem.className = 'phrase-item';
+                if (selectedPhraseIndex === index) {
+                    phraseItem.classList.add('selected');
+                }
+                phraseItem.title = t('Click to select or deselect this phrase for practice');
                 
                 const phraseText = document.createElement('div');
                 phraseText.className = 'phrase-text';
                 phraseText.textContent = phrase;
+
+                phraseItem.addEventListener('click', (e) => {
+                    if (e.target.closest('.phrase-actions')) return;
+                    if (selectedPhraseIndex === index) {
+                        selectedPhraseIndex = null;
+                    } else {
+                        selectedPhraseIndex = index;
+                        textInputElement.value = phrase;
+                    }
+                    updatePhrasesDisplay();
+                });
                 
                 const phraseActions = document.createElement('div');
                 phraseActions.className = 'phrase-actions';
                 
                 const useButton = document.createElement('button');
-                useButton.textContent = 'Use';
-                useButton.title = 'Load this phrase into the text area';
+                useButton.textContent = t('Use');
+                useButton.title = t('Load this phrase into the text area');
                 useButton.addEventListener('click', () => {
                     const practiceTab = document.querySelector('[data-tab="practice"]');
                     const practiceContent = document.getElementById('practice');
@@ -1369,26 +1562,37 @@
                         practiceContent.classList.add('active');
                     }
                     
+                    selectedPhraseIndex = index;
                     textInputElement.value = phrase;
+                    updatePhrasesDisplay();
                     
-                    textInputElement.focus();
+                    if (!isTextHidden) {
+                        textInputElement.focus();
+                    }
                 });
                 
                 const playButton = document.createElement('button');
-                playButton.textContent = 'Play';
-                playButton.title = 'Play this phrase as Morse code';
+                playButton.textContent = t('Play');
+                playButton.title = t('Play this phrase as Morse code');
                 playButton.addEventListener('click', () => {
+                    selectedPhraseIndex = index;
                     textInputElement.value = phrase;
+                    updatePhrasesDisplay();
                     playMorseFromText(phrase);
                 });
                 
                 const deleteButton = document.createElement('button');
-                deleteButton.textContent = 'Delete';
-                deleteButton.title = 'Delete this phrase';
-                deleteButton.style.backgroundColor = '#b21f1f';
+                deleteButton.textContent = t('Delete');
+                deleteButton.title = t('Delete this phrase');
+                deleteButton.className = 'btn-danger';
                 deleteButton.addEventListener('click', () => {
                     if (confirm(`Delete phrase: "${phrase}"?`)) {
                         practicePhrases.phrases.splice(index, 1);
+                        if (selectedPhraseIndex === index) {
+                            selectedPhraseIndex = null;
+                        } else if (selectedPhraseIndex !== null && selectedPhraseIndex > index) {
+                            selectedPhraseIndex--;
+                        }
                         savePracticePhrases();
                         updatePhrasesDisplay();
                     }
@@ -1436,10 +1640,16 @@
             
             const randomIndex = Math.floor(Math.random() * practicePhrases.phrases.length);
             const randomPhrase = practicePhrases.phrases[randomIndex];
+            selectedPhraseIndex = randomIndex;
             textInputElement.value = randomPhrase;
+            updatePhrasesDisplay();
             
-            // Update practice result to show which phrase was selected
-            practiceResultElement.textContent = `Random phrase selected: "${randomPhrase}"`;
+            // Update practice result to show which phrase was selected (unless text is hidden)
+            if (isTextHidden) {
+                setPracticeResult(t('Random phrase selected (hidden)'));
+            } else {
+                setPracticeResult(t('Random phrase selected: "{0}"', randomPhrase));
+            }
         }
 
         // Export phrases to a file (JSON or TXT)
@@ -2333,7 +2543,7 @@
                 // Compare input with target
                 if (flashcardCwState.currentCharacter === targetCode) {
                     flashcardCwOutput.textContent = `✓ Correct! "${currentChar}" = ${targetCode}`;
-                    flashcardCwOutput.style.color = '#4CAF50';
+                    flashcardCwOutput.style.color = 'var(--success-color)';
                     
                     // Mark as learned
                     userProgress.learnedChars.add(currentChar);
@@ -2342,7 +2552,7 @@
                     saveProgress();
                 } else {
                     flashcardCwOutput.textContent = `✗ Try again. Your input: ${flashcardCwState.currentCharacter}, Target: ${targetCode}`;
-                    flashcardCwOutput.style.color = '#b21f1f';
+                    flashcardCwOutput.style.color = 'var(--danger-color)';
                 }
                 
                 // Clear current character for next attempt
@@ -2555,7 +2765,7 @@
                 const text = textInputElement.value;
                 if (text.trim()) {
                     const morse = textToMorse(text);
-                    practiceResultElement.textContent = morse;
+                    setPracticeResult(morse);
                     userProgress.practiceSessions++;
                     updateProgressDisplay();
                     saveProgress();
@@ -2567,10 +2777,123 @@
                 const morse = morseInputElement.value;
                 if (morse.trim()) {
                     const text = morseToText(morse);
-                    practiceResultElement.textContent = text;
+                    setPracticeResult(text);
                     userProgress.practiceSessions++;
                     updateProgressDisplay();
                     saveProgress();
+                }
+            });
+
+            // Toggle hide/show text for listening practice (persisted)
+            toggleHideTextButton.addEventListener('click', () => {
+                isTextHidden = !isTextHidden;
+                localStorage.setItem('morseCodeHideText', String(isTextHidden));
+                applyHideTextState(true);
+            });
+
+            // Apply initial persisted hide state
+            applyHideTextState(false);
+
+            checkDecodingInlineButton.addEventListener('click', () => {
+                checkDecodingButton.click();
+            });
+
+            decodedAnswerInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    checkDecodingButton.click();
+                }
+            });
+
+            // Clear text input
+            clearTextInputButton.addEventListener('click', () => {
+                textInputElement.value = '';
+                decodedAnswerInput.value = '';
+                selectedPhraseIndex = null;
+                updatePhrasesDisplay();
+                setPracticeResult(t('Result will appear here'));
+            });
+
+            // Clear Morse input
+            clearMorseInputButton.addEventListener('click', () => {
+                morseInputElement.value = '';
+                setPracticeResult(t('Result will appear here'));
+            });
+
+            // Check encoding (Text -> Morse)
+            checkEncodingButton.addEventListener('click', () => {
+                const targetText = textInputElement.value.trim() || (selectedPhraseIndex !== null ? practicePhrases.phrases[selectedPhraseIndex] : '');
+                if (!targetText) {
+                    setPracticeResult(t('Please enter or select text to check encoding.'), 'error');
+                    return;
+                }
+
+                const userMorse = morseInputElement.value.trim().replace(/\s+/g, ' ');
+                if (!userMorse) {
+                    setPracticeResult(t('Please enter Morse code to verify.'), 'error');
+                    return;
+                }
+
+                const expectedMorse = textToMorse(targetText.replace(/\s+/g, ' ')).trim().replace(/\s+/g, ' ');
+                if (userMorse === expectedMorse) {
+                    setPracticeResult(t('✓ Correct encoding!'), 'success');
+                    userProgress.practiceSessions++;
+                    updateProgressDisplay();
+                    saveProgress();
+                } else {
+                    setPracticeResult(t('✗ Incorrect encoding. Expected: {0}', expectedMorse), 'error');
+                }
+            });
+
+            // Check decoding (Morse / Audio -> Text)
+            checkDecodingButton.addEventListener('click', () => {
+                if (isTextHidden) {
+                    const targetText = textInputElement.value.trim() || (selectedPhraseIndex !== null ? practicePhrases.phrases[selectedPhraseIndex] : '');
+                    if (!targetText) {
+                        setPracticeResult(t('Please enter or select text first.'), 'error');
+                        return;
+                    }
+
+                    const userAnswer = decodedAnswerInput.value.trim().replace(/\s+/g, ' ');
+                    if (!userAnswer) {
+                        setPracticeResult(t('Please type the decoded text you heard.'), 'error');
+                        return;
+                    }
+
+                    if (userAnswer.toUpperCase() === targetText.replace(/\s+/g, ' ').toUpperCase()) {
+                        setPracticeResult(t('✓ Correct decoding!'), 'success');
+                        userProgress.practiceSessions++;
+                        updateProgressDisplay();
+                        saveProgress();
+                    } else {
+                        setPracticeResult(t('✗ Incorrect decoding. Try listening again or show the text.'), 'error');
+                    }
+                } else {
+                    const userAnswer = textInputElement.value.trim().replace(/\s+/g, ' ');
+                    let expectedText = '';
+
+                    if (morseInputElement.value.trim()) {
+                        expectedText = morseToText(morseInputElement.value.trim().replace(/\s+/g, ' ')).trim().replace(/\s+/g, ' ');
+                    } else if (selectedPhraseIndex !== null) {
+                        expectedText = practicePhrases.phrases[selectedPhraseIndex].trim().replace(/\s+/g, ' ');
+                    } else {
+                        setPracticeResult(t('Please enter Morse code or select a saved phrase to check decoding.'), 'error');
+                        return;
+                    }
+
+                    if (!userAnswer) {
+                        setPracticeResult(t('Please enter the decoded text in the text box.'), 'error');
+                        return;
+                    }
+
+                    if (userAnswer.toUpperCase() === expectedText.toUpperCase()) {
+                        setPracticeResult(t('✓ Correct decoding!'), 'success');
+                        userProgress.practiceSessions++;
+                        updateProgressDisplay();
+                        saveProgress();
+                    } else {
+                        setPracticeResult(t('✗ Incorrect decoding. Expected: {0}', expectedText), 'error');
+                    }
                 }
             });
             
@@ -2722,10 +3045,10 @@
                 cwKeyState.soundEnabled = !cwKeyState.soundEnabled;
                 if (cwKeyState.soundEnabled) {
                     enableSoundButton.textContent = 'Disable Sound';
-                    enableSoundButton.style.backgroundColor = '#4CAF50';
+                    enableSoundButton.style.backgroundColor = 'var(--success-color)';
                 } else {
                     enableSoundButton.textContent = 'Enable Sound';
-                    enableSoundButton.style.backgroundColor = '#fdbb2d';
+                    enableSoundButton.style.backgroundColor = 'var(--primary-color)';
                 }
                 saveCwSettings();
             });
@@ -3033,8 +3356,9 @@
         document.addEventListener('DOMContentLoaded', init);
     </script>
     
+    <script src="cordova.js"></script>
     <script>
-        if ('serviceWorker' in navigator) {
+        if ('serviceWorker' in navigator && !window.cordova && window.location.protocol !== 'file:') {
             navigator.serviceWorker.register('./sw.js')
             .then(() => console.log('Service Worker successfully registered.'))
             .catch(err => console.error('Erro SW:', err));

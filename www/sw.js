@@ -1,4 +1,4 @@
-const CACHE_NAME = 'morsecodewebapp-v5';
+const CACHE_NAME = 'morsecodewebapp-v6';
 const urlsToCache = [
   './',
   './index.html',
@@ -54,7 +54,7 @@ self.addEventListener('activate', event => {
   return self.clients.claim();
 });
 
-// Fetch - estratégia Cache First com fallback para rede
+// Fetch - estratégia Network First com fallback para cache (garante atualizações imediatas online)
 self.addEventListener('fetch', event => {
   // Ignores non-GET requests and Chrome extensions.
   if (event.request.method !== 'GET' || 
@@ -63,40 +63,29 @@ self.addEventListener('fetch', event => {
   }
 
   event.respondWith(
-    caches.match(event.request)
-      .then(cachedResponse => {
-        // If found in the cache, return it
-        if (cachedResponse) {
-          return cachedResponse;
+    fetch(event.request)
+      .then(response => {
+        if (!response || response.status !== 200 || response.type === 'opaque') {
+          return response;
         }
 
-        // If you can't find it, search online
-        return fetch(event.request)
-          .then(response => {
-            // Check if the answer is valid.
-            if (!response || response.status !== 200 || response.type === 'opaque') {
-              return response;
-            }
-
-            // Clone the response for caching and use.
-            const responseToCache = response.clone();
-
-            // Adds to cache for future use.
-            caches.open(CACHE_NAME)
-              .then(cache => {
-                cache.put(event.request, responseToCache);
-              });
-
-            return response;
-          })
-          .catch(error => {
-            // If the network fails and it's an HTML page, it returns the offline page
-            if (event.request.headers.get('accept').includes('text/html')) {
-              return caches.match('./index.html');
-            }
-            // For other resources, you can return a fallback
-            console.log('Fetch failed; returning offline page instead.', error);
+        const responseToCache = response.clone();
+        caches.open(CACHE_NAME)
+          .then(cache => {
+            cache.put(event.request, responseToCache);
           });
+
+        return response;
+      })
+      .catch(() => {
+        return caches.match(event.request).then(cachedResponse => {
+          if (cachedResponse) {
+            return cachedResponse;
+          }
+          if (event.request.headers.get('accept') && event.request.headers.get('accept').includes('text/html')) {
+            return caches.match('./index.html');
+          }
+        });
       })
   );
 });

@@ -3,8 +3,8 @@
   "short_name": "MorseCode",
   "start_url": "./index.html",
   "display": "standalone",
-  "theme_color": "#1a2a6c",
-  "background_color": "#1a2a6c",
+  "theme_color": "#667302",
+  "background_color": "#f4f5ea",
   "description": "Learn, practice, and master Morse code",
   "icons": [
     {

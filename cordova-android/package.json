@@ -1,0 +1,39 @@
+{
+  "name": "com.souzamonteiro.morsecode",
+  "displayName": "MorseCode",
+  "version": "1.0.0",
+  "description": "Interactive Morse Code Learning App (Apache Cordova Android wrapper)",
+  "main": "index.js",
+  "scripts": {
+    "sync:www": "bash ./scripts/sync-www.sh",
+    "generate:assets": "node ./generate-assets.mjs",
+    "diagnose:android": "bash -c 'npx cordova plugin ls && echo && adb devices -l'",
+    "build:android": "bash ./scripts/android-build.sh",
+    "run:android": "bash ./scripts/android-build.sh --install",
+    "build:android:release": "bash ./scripts/android-build.sh --release",
+    "run:android:release": "bash ./scripts/android-build.sh --release --install",
+    "build:android:aab": "bash ./scripts/android-build.sh --bundle",
+    "create:keystore": "bash ./scripts/create-keystore.sh"
+  },
+  "keywords": [
+    "ecosystem:cordova",
+    "morse-code",
+    "android"
+  ],
+  "author": "Roberto Luiz Souza Monteiro",
+  "license": "MIT",
+  "devDependencies": {
+    "cordova": "^12.0.0",
+    "cordova-android": "^15.1.0",
+    "cordova-plugin-splashscreen": "^6.0.1",
+    "sharp": "^0.33.5"
+  },
+  "cordova": {
+    "platforms": [
+      "android"
+    ],
+    "plugins": {
+      "cordova-plugin-splashscreen": {}
+    }
+  }
+}
